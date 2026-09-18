@@ -1,0 +1,39 @@
+# Web framework
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Auth
+bcrypt
+PyJWT
+python-dotenv
+slowapi
+
+# ML / NLP / ranking
+sentence-transformers
+scikit-learn
+scipy
+numpy
+lime
+spacy
+rapidfuzz
+
+# Resume parsing
+PyMuPDF
+pdfplumber
+pytesseract
+Pillow
+phonenumbers
+
+# Misc
+pandas
+requests
+
+# After installing, also download the spaCy English model:
+#   python -m spacy download en_core_web_sm
+#
+# For exact reproducibility of the paper's results, generate a fully
+# pinned version of this file from your actual working environment:
+#   conda activate resume_ai
+#   pip freeze > requirements-frozen.txt
+# and include requirements-frozen.txt in the repo alongside this one.

@@ -1,0 +1,4 @@
+comparison,n,kappa,ci_low,ci_high,raw_agreement,tp,tn,fp,fn
+A_vs_B,60,0.2752,0.0764,0.4822,0.6167,14,23,3,20
+A_vs_proxy,60,0.5333,0.3046,0.7333,0.7667,25,21,5,9
+B_vs_proxy,60,0.3,0.0823,0.514,0.65,13,26,17,4
