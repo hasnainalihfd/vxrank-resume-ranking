@@ -1,11 +1,3 @@
-"""
-resume_extractor.py
-
-Extracts raw text from a PDF resume, trying PyMuPDF first and falling
-back to pdfplumber if the first pass yields nothing (e.g. some scanned
-or unusually-encoded PDFs).
-"""
-
 import fitz  # PyMuPDF
 import pdfplumber
 
@@ -13,7 +5,6 @@ import pdfplumber
 def extract_text_from_pdf(pdf_path):
     text = ""
 
-    # First try PyMuPDF
     try:
         doc = fitz.open(pdf_path)
         for page in doc:
@@ -22,7 +13,8 @@ def extract_text_from_pdf(pdf_path):
     except Exception:
         pass
 
-    # Fallback to pdfplumber if needed
+    # pdfplumber as a fallback -- PyMuPDF comes back empty on some scanned
+    # or oddly-encoded PDFs, pdfplumber occasionally catches what it misses
     if len(text.strip()) == 0:
         try:
             with pdfplumber.open(pdf_path) as pdf:

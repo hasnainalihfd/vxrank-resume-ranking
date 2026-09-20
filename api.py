@@ -87,17 +87,10 @@ create_users_table()
 @app.post("/rank")
 @limiter.limit("20/minute")
 def rank(request: Request, job_description: str, current_user: dict = Depends(require_recruiter)):
-
     if not job_description.strip():
+        return {"error": "Job description cannot be empty"}
 
-        return {
-            "error":
-            "Job description cannot be empty"
-        }
-
-    results = rank_candidates(job_description)
-
-    return results
+    return rank_candidates(job_description)
 
 MAX_UPLOAD_SIZE_BYTES = 5 * 1024 * 1024  # 5 MB — generous for a text-based resume PDF
 
@@ -105,18 +98,14 @@ MAX_UPLOAD_SIZE_BYTES = 5 * 1024 * 1024  # 5 MB — generous for a text-based re
 @app.post("/upload")
 @limiter.limit("10/minute")
 def upload_candidate(
-
     request: Request,
     email: str = Form(...),
     resume: UploadFile = File(...),
     current_user: dict = Depends(require_candidate)
-
 ):
-
-    # Read into memory first so we can enforce a real size limit and
-    # validate the actual file content — trusting only the filename
-    # extension or the client-supplied Content-Type header is not safe,
-    # since both can be spoofed by whoever is sending the request.
+    # Read into memory first so we can enforce a real size limit and check
+    # the actual bytes — the filename extension and Content-Type header
+    # are both client-supplied and can be spoofed, so neither is trusted.
     contents = resume.file.read()
 
     if len(contents) > MAX_UPLOAD_SIZE_BYTES:
@@ -133,32 +122,15 @@ def upload_candidate(
         )
 
     os.makedirs("uploads", exist_ok=True)
-
     safe_filename = os.path.basename(resume.filename)  # strip any path components
-
-    pdf_path = os.path.join(
-
-        "uploads",
-
-        safe_filename
-
-    )
+    pdf_path = os.path.join("uploads", safe_filename)
 
     with open(pdf_path, "wb") as buffer:
-
         buffer.write(contents)
 
-    # Name always comes from the logged-in account, never from the form,
-    # so a candidate's status lookup reliably matches their own uploads.
-    return upload_resume(
-
-        pdf_path,
-
-        current_user["name"],
-
-        email
-
-    )
+    # Name comes from the logged-in account, not the form, so the status
+    # lookup on /my-status always matches the uploader's own resumes.
+    return upload_resume(pdf_path, current_user["name"], email)
 
 
 @app.get("/my-status")

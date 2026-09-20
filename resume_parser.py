@@ -1,11 +1,6 @@
-"""
-resume_parser.py
-
-Extracts structured fields from raw resume text: contact info, named
-entities (person, organizations), and section content (skills,
-experience, education, projects, certifications), via spaCy NER,
-regex, and fuzzy header matching.
-"""
+# Pulls structured fields out of raw resume text -- contact info, name/org
+# entities, and section content (skills/experience/education/etc) -- using
+# spaCy NER plus regex and fuzzy header matching.
 
 import re
 import spacy

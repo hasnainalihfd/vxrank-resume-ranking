@@ -10,7 +10,6 @@ EMAIL_APP_PASSWORD = os.getenv("EMAIL_APP_PASSWORD")
 
 
 def send_email(to_email, name):
-
     if not EMAIL_ADDRESS or not EMAIL_APP_PASSWORD:
         raise RuntimeError(
             "Email is not configured. Set EMAIL_ADDRESS and "

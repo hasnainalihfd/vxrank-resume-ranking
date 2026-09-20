@@ -1,0 +1,91 @@
+job_id,job_title,config,precision_at_5,precision_at_10,ndcg_at_10
+J01,Retail Sales Associate,current_60_40,0.8,0.9,0.9149
+J01,Retail Sales Associate,semantic_only,0.8,0.9,0.9149
+J01,Retail Sales Associate,keyword_only,1.0,0.7,0.7936
+J01,Retail Sales Associate,blend_50_50,0.8,0.9,0.9149
+J01,Retail Sales Associate,blend_70_30,0.8,0.9,0.9149
+J02,Store Manager,current_60_40,1.0,1.0,1.0
+J02,Store Manager,semantic_only,1.0,0.9,0.9364
+J02,Store Manager,keyword_only,1.0,0.8,0.858
+J02,Store Manager,blend_50_50,1.0,1.0,1.0
+J02,Store Manager,blend_70_30,1.0,1.0,1.0
+J03,Customer Service Representative,current_60_40,0.8,0.6,0.6938
+J03,Customer Service Representative,semantic_only,1.0,0.6,0.7152
+J03,Customer Service Representative,keyword_only,0.6,0.6,0.6146
+J03,Customer Service Representative,blend_50_50,0.6,0.6,0.6691
+J03,Customer Service Representative,blend_70_30,0.8,0.6,0.7034
+J04,HR Coordinator,current_60_40,1.0,1.0,1.0
+J04,HR Coordinator,semantic_only,1.0,1.0,1.0
+J04,HR Coordinator,keyword_only,1.0,1.0,1.0
+J04,HR Coordinator,blend_50_50,1.0,1.0,1.0
+J04,HR Coordinator,blend_70_30,1.0,1.0,1.0
+J05,Talent Acquisition Specialist,current_60_40,0.8,0.7,0.7722
+J05,Talent Acquisition Specialist,semantic_only,0.8,0.7,0.7728
+J05,Talent Acquisition Specialist,keyword_only,0.8,0.8,0.8263
+J05,Talent Acquisition Specialist,blend_50_50,0.8,0.8,0.8205
+J05,Talent Acquisition Specialist,blend_70_30,0.8,0.7,0.7753
+J06,HR Generalist,current_60_40,1.0,0.9,0.9364
+J06,HR Generalist,semantic_only,1.0,1.0,1.0
+J06,HR Generalist,keyword_only,0.6,0.5,0.567
+J06,HR Generalist,blend_50_50,1.0,0.8,0.8669
+J06,HR Generalist,blend_70_30,1.0,1.0,1.0
+J07,Financial Analyst,current_60_40,1.0,1.0,1.0
+J07,Financial Analyst,semantic_only,1.0,1.0,1.0
+J07,Financial Analyst,keyword_only,1.0,1.0,1.0
+J07,Financial Analyst,blend_50_50,1.0,1.0,1.0
+J07,Financial Analyst,blend_70_30,1.0,1.0,1.0
+J08,Bank Teller,current_60_40,0.8,0.9,0.7799
+J08,Bank Teller,semantic_only,0.8,0.8,0.8415
+J08,Bank Teller,keyword_only,0.6,0.7,0.6285
+J08,Bank Teller,blend_50_50,0.8,0.9,0.7799
+J08,Bank Teller,blend_70_30,0.8,0.9,0.7799
+J09,Staff Accountant,current_60_40,1.0,1.0,1.0
+J09,Staff Accountant,semantic_only,1.0,1.0,1.0
+J09,Staff Accountant,keyword_only,1.0,0.8,0.8701
+J09,Staff Accountant,blend_50_50,1.0,1.0,1.0
+J09,Staff Accountant,blend_70_30,1.0,1.0,1.0
+J10,Software Engineer,current_60_40,0.6,0.7,0.5716
+J10,Software Engineer,semantic_only,0.6,0.7,0.5748
+J10,Software Engineer,keyword_only,0.8,0.7,0.7721
+J10,Software Engineer,blend_50_50,0.6,0.7,0.5748
+J10,Software Engineer,blend_70_30,0.6,0.7,0.5716
+J11,IT Support Specialist,current_60_40,1.0,0.9,0.9337
+J11,IT Support Specialist,semantic_only,1.0,0.8,0.8701
+J11,IT Support Specialist,keyword_only,1.0,0.7,0.7968
+J11,IT Support Specialist,blend_50_50,1.0,0.9,0.9306
+J11,IT Support Specialist,blend_70_30,1.0,0.9,0.9337
+J12,Data Analyst,current_60_40,1.0,0.8,0.8604
+J12,Data Analyst,semantic_only,0.6,0.7,0.7538
+J12,Data Analyst,keyword_only,1.0,1.0,1.0
+J12,Data Analyst,blend_50_50,1.0,0.9,0.9266
+J12,Data Analyst,blend_70_30,0.8,0.7,0.7818
+J13,Marketing Coordinator,current_60_40,1.0,0.9,0.9306
+J13,Marketing Coordinator,semantic_only,1.0,0.8,0.8604
+J13,Marketing Coordinator,keyword_only,1.0,0.8,0.863
+J13,Marketing Coordinator,blend_50_50,1.0,0.8,0.8701
+J13,Marketing Coordinator,blend_70_30,1.0,0.9,0.9306
+J14,Sales Representative,current_60_40,1.0,0.9,0.9306
+J14,Sales Representative,semantic_only,1.0,0.9,0.9306
+J14,Sales Representative,keyword_only,1.0,0.8,0.8572
+J14,Sales Representative,blend_50_50,1.0,0.9,0.9337
+J14,Sales Representative,blend_70_30,1.0,0.9,0.9306
+J15,Digital Marketing Specialist,current_60_40,0.8,0.9,0.9149
+J15,Digital Marketing Specialist,semantic_only,0.8,0.9,0.89
+J15,Digital Marketing Specialist,keyword_only,1.0,0.9,0.9306
+J15,Digital Marketing Specialist,blend_50_50,0.8,0.9,0.9149
+J15,Digital Marketing Specialist,blend_70_30,0.8,0.9,0.9149
+J16,Mechanical Engineer,current_60_40,1.0,0.9,0.9306
+J16,Mechanical Engineer,semantic_only,1.0,0.9,0.9306
+J16,Mechanical Engineer,keyword_only,1.0,0.9,0.9266
+J16,Mechanical Engineer,blend_50_50,1.0,0.9,0.9306
+J16,Mechanical Engineer,blend_70_30,1.0,0.9,0.9306
+J17,Manufacturing Supervisor,current_60_40,0.6,0.8,0.7511
+J17,Manufacturing Supervisor,semantic_only,0.8,0.8,0.839
+J17,Manufacturing Supervisor,keyword_only,0.4,0.5,0.4011
+J17,Manufacturing Supervisor,blend_50_50,0.6,0.8,0.7511
+J17,Manufacturing Supervisor,blend_70_30,0.6,0.8,0.7663
+J18,Quality Control Engineer,current_60_40,1.0,0.9,0.9266
+J18,Quality Control Engineer,semantic_only,1.0,0.9,0.9364
+J18,Quality Control Engineer,keyword_only,0.8,0.6,0.7066
+J18,Quality Control Engineer,blend_50_50,1.0,0.9,0.9266
+J18,Quality Control Engineer,blend_70_30,1.0,0.9,0.9337

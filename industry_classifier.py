@@ -29,23 +29,13 @@ _LABEL_EMBEDDINGS = get_embeddings(INDUSTRY_LABELS)
 
 
 def classify_industry(resume_text, confidence_threshold=0.15):
-    """
-    Returns the best-matching industry label for a resume, or "" if no
-    label is a confident enough match. Uses the same embedding model as
-    ranking.py, so it's consistent with how the rest of the system
-    understands text.
-    """
-
+    """Best-matching industry label for a resume, or "" if nothing clears
+    the confidence threshold. Same embedding model as ranking.py."""
     if not resume_text or not resume_text.strip():
         return ""
 
     resume_embedding = get_embeddings([resume_text])
-
-    similarities = cosine_similarity(
-        resume_embedding,
-        _LABEL_EMBEDDINGS
-    )[0]
-
+    similarities = cosine_similarity(resume_embedding, _LABEL_EMBEDDINGS)[0]
     best_index = int(np.argmax(similarities))
     best_score = float(similarities[best_index])
 

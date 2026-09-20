@@ -1,31 +1,10 @@
-"""
-batch_ingest.py
-
-Bulk-loads a folder of resume PDFs into the SAME database and pipeline used
-by the live app (resume_uploader.upload_resume -> parser -> industry
-classifier -> embedding -> insert_resume). No API, no login, no browser.
-
-WHERE TO RUN THIS:
-    Copy this file into your resume_ai_system/ folder (same folder that
-    contains resume_uploader.py, database.py, model.py, etc.) and run it
-    from there, using the same Python environment your app already uses
-    (the one with spacy + sentence-transformers installed).
-
-USAGE:
-    python batch_ingest.py --folder "C:/Users/you/Desktop/Resumes"
-
-WHAT IT DOES:
-    1. Hashes the text of every resume ALREADY in resumes.db, so it never
-       re-inserts your existing 21 (or any resume already ingested).
-    2. Walks every PDF in --folder.
-    3. Extracts text (same extractor as the app: PyMuPDF -> pdfplumber fallback).
-    4. Skips + logs: extraction failures, near-empty content, exact duplicates
-       within the new batch itself.
-    5. For everything that passes, calls upload_resume(pdf_path) directly --
-       the exact function your /upload endpoint calls internally.
-    6. Writes ingestion_log.csv (per-file outcome) and prints a summary you
-       can paste straight into your paper's "Data Preprocessing" section.
-"""
+# Bulk-loads a folder of resume PDFs through the SAME pipeline the live app
+# uses (upload_resume -> parser -> industry classifier -> embed -> insert),
+# skipping anything already in resumes.db by text hash. No API, no login.
+# Run from inside resume_ai_system/ with the app's own env (needs spacy +
+# sentence-transformers): python batch_ingest.py --folder "path/to/pdfs"
+# Writes a per-file log to ingestion_log.csv and prints a summary that maps
+# straight onto a paper's "Data Preprocessing" numbers.
 
 import argparse
 import csv

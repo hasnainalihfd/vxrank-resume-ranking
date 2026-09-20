@@ -1,9 +1,4 @@
-"""
-database.py
-
-SQLite access layer for the resumes and users tables: schema creation,
-inserts, lookups, status updates, and dashboard aggregate queries.
-"""
+# SQLite access layer: schema, inserts, lookups, status updates, dashboard queries.
 
 import sqlite3
 import pickle
@@ -73,14 +68,9 @@ def create_users_table():
 
 
 def create_user(name, password_hash, role="Candidate"):
-    """
-    BUG FIX (previously referenced an undefined `email` variable --
-    this function's signature never took an email argument, so any
-    call to create_user() would raise NameError. Copy-pasted from
-    insert_resume()'s duplicate-check pattern without being adapted.
-    Fixed to check name uniqueness against the users table, which
-    already has a UNIQUE constraint on name at the schema level.
-    """
+    # used to check an `email` var that this function never took as an
+    # arg (leftover from copy-pasting insert_resume's dupe check) -- now
+    # checks name uniqueness instead, which users already enforces via UNIQUE
     conn = get_connection()
     cursor = conn.cursor()
 
@@ -253,9 +243,5 @@ def fetch_resumes_by_name(name):
     return rows
 
 
-# NOTE: fetch_candidate_by_email() was removed here. It was never called
-# anywhere in the codebase, and despite its name, it never actually
-# returned candidate data -- only False (duplicate found) or implicit
-# None. It appears to be leftover scaffolding copied from insert_resume's
-# duplicate-check block. Removed rather than fixed since nothing depends
-# on it; reintroduce properly if a real use case comes up.
+# removed fetch_candidate_by_email() -- unused, and despite the name it
+# only ever returned False/None, not candidate data. leftover scaffolding.

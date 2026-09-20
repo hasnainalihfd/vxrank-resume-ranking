@@ -18,24 +18,12 @@ GENERIC_FILLER = {
 
 def extract_keywords(text):
     tokens = TOKEN_PATTERN.findall(text.lower())
-
-    return [
-        t for t in tokens
-        if t not in ENGLISH_STOP_WORDS
-        and t not in GENERIC_FILLER
-        and len(t) > 1
-    ]
+    return [t for t in tokens if t not in ENGLISH_STOP_WORDS and t not in GENERIC_FILLER and len(t) > 1]
 
 
 def keyword_overlap_score(job_description, resume_text, fuzzy_threshold=85):
-    """
-    Returns (score, matched_keywords) where score is 0-1: the fraction of
-    meaningful job-description keywords that actually appear in the resume
-    (allowing near-matches, e.g. 'Djangoo' typo or 'Pythonic' vs 'Python').
-    Purely derived from whatever text is passed in — no hardcoded skill
-    list for any industry, so it generalizes to any job description.
-    """
-
+    """(score, matched_keywords) -- fraction of meaningful JD keywords found
+    in the resume, allowing near-matches (e.g. 'Pythonic' vs 'Python')."""
     job_keywords = set(extract_keywords(job_description))
     resume_keywords = extract_keywords(resume_text)
 

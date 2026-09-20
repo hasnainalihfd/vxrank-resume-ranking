@@ -1,15 +1,9 @@
-"""
-Simple in-memory cache for expensive, deterministic computations (LIME
-explanations, bias audits). Both depend only on (candidate_id, job
-description) — the same pair always produces the same result, since
-neither reads live external state. Caching avoids re-running ~150
-embeddings (LIME) or 16 embeddings (bias audit) every time a recruiter
-re-opens a panel they already looked at.
-
-This is intentionally simple — a bounded in-memory dict, not Redis —
-appropriate for this project's scale. It resets on server restart,
-which is fine: results are always re-derivable, nothing is lost.
-"""
+# In-memory cache for LIME explanations and bias audits -- both are
+# deterministic given (candidate_id, job_description), so caching avoids
+# re-running ~150 embeddings (LIME) or 16 (bias audit) every time a
+# recruiter re-opens a panel. Just a bounded dict, not Redis -- fine at
+# this scale, and it resetting on restart doesn't lose anything real
+# since results are always re-derivable.
 
 import hashlib
 

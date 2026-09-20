@@ -97,8 +97,8 @@ def main():
     print(f"\nBest-performing configuration on gold data: {best_config} "
           f"(AUC={results[best_config]:.4f})")
 
-    # --- NEW: save per-pair scores for every config, needed for bootstrap
-    # significance testing (single AUC numbers have no variance to test) ---
+    # Save per-pair scores for every config, needed for bootstrap
+    # significance testing (single AUC numbers have no variance to test).
     with open(PER_PAIR_OUTPUT, "w", newline="", encoding="utf-8") as f:
         fieldnames = ["pair_id", "human_label"] + list(CONFIGS.keys())
         writer = csv.DictWriter(f, fieldnames=fieldnames)

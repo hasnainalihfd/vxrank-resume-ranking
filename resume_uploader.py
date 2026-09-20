@@ -1,11 +1,3 @@
-"""
-resume_uploader.py
-
-Orchestrates a single resume upload: extract text, parse structured
-fields, classify industry, embed, and store. Form-provided name/email
-take priority over whatever the parser extracted from the resume text.
-"""
-
 from resume_extractor import extract_text_from_pdf
 from resume_parser import parse_resume
 from model import get_embedding
@@ -14,16 +6,14 @@ from industry_classifier import classify_industry
 
 
 def upload_resume(pdf_path, name="", email=""):
+    # extract -> parse -> classify -> embed -> store
     text = extract_text_from_pdf(pdf_path)
     if not text.strip():
-        return {
-            "message": "Unable to extract text from resume."
-        }
+        return {"message": "Unable to extract text from resume."}
 
     parsed = parse_resume(text)
 
-    # Prefer form values if provided, otherwise fall back to what the
-    # parser extracted from the resume text itself.
+    # form values win over whatever the parser pulled from the resume text
     candidate_name = name if name else parsed["name"]
     candidate_email = email if email else parsed["email"]
 
