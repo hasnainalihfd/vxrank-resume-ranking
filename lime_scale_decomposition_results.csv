@@ -1,0 +1,4 @@
+k,n_pairs,mean_raw_semantic_effect,mean_full_score_effect,mean_via_semantic_term,mean_via_keyword_term
+5,60,0.0252,0.0375,0.0289,0.0086
+10,60,0.0323,0.0496,0.0382,0.0114
+20,56,0.0379,0.0619,0.0443,0.0176
